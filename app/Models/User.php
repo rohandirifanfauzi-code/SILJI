@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -24,6 +25,8 @@ class User extends Authenticatable
     public const ROLE_PELANGGAN = 'pelanggan';
 
     public const ROLE_TEKNISI = 'teknisi';
+
+    public const ROLE_MANAJEMEN = 'manajemen';
 
     /**
      * Get the attributes that should be cast.
@@ -43,8 +46,8 @@ class User extends Authenticatable
         return $this->hasOne(Pelanggan::class);
     }
 
-    public function teknisi(): HasOne
+    public function assignedKeluhan(): HasMany
     {
-        return $this->hasOne(Teknisi::class);
+        return $this->hasMany(Keluhan::class, 'teknisi_id');
     }
 }

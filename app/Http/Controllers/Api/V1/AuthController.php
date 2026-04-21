@@ -41,4 +41,12 @@ class AuthController extends Controller
 
         return $this->successResponse(null, 'Logout berhasil.');
     }
+
+    public function me(Request $request)
+    {
+        return $this->successResponse(
+            new UserResource($request->user()->load('pelanggan')),
+            'Profil pengguna berhasil diambil.'
+        );
+    }
 }

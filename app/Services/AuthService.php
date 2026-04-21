@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\Pelanggan;
-use App\Models\Teknisi;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -32,15 +31,7 @@ class AuthService
                 ]);
             }
 
-            if ($user->role === User::ROLE_TEKNISI) {
-                Teknisi::query()->create([
-                    'user_id' => $user->id,
-                    'nama' => $payload['nama'] ?? $user->name,
-                    'no_hp' => $payload['no_hp'] ?? '-',
-                ]);
-            }
-
-            return $user->load(['pelanggan', 'teknisi']);
+            return $user->load('pelanggan');
         });
 
         return [
@@ -60,7 +51,7 @@ class AuthService
         }
 
         return [
-            'user' => $user->load(['pelanggan', 'teknisi']),
+            'user' => $user->load('pelanggan'),
             'token' => $user->createToken($credentials['device_name'] ?? 'auth-token')->plainTextToken,
         ];
     }

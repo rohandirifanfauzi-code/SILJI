@@ -6,7 +6,6 @@ use App\Models\Keluhan;
 use App\Models\Pelanggan;
 use App\Models\Pembayaran;
 use App\Models\Tagihan;
-use App\Models\Teknisi;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -36,6 +35,13 @@ class RoleBasedTestSeeder extends Seeder
             'role' => User::ROLE_TEKNISI,
         ]);
 
+        User::query()->create([
+            'name' => 'Maya Manajemen',
+            'email' => 'manajemen@silji.test',
+            'password' => Hash::make('password'),
+            'role' => User::ROLE_MANAJEMEN,
+        ]);
+
         $pelanggan = Pelanggan::query()->create([
             'user_id' => $customerUser->id,
             'nama' => 'Budi Pelanggan',
@@ -43,12 +49,6 @@ class RoleBasedTestSeeder extends Seeder
             'no_hp' => '08123456789',
             'paket_layanan' => 'Premium',
             'status' => 'aktif',
-        ]);
-
-        $teknisi = Teknisi::query()->create([
-            'user_id' => $technicianUser->id,
-            'nama' => 'Tono Teknisi',
-            'no_hp' => '08987654321',
         ]);
 
         $tagihan = Tagihan::query()->create([
@@ -69,10 +69,12 @@ class RoleBasedTestSeeder extends Seeder
 
         Keluhan::query()->create([
             'pelanggan_id' => $pelanggan->id,
-            'teknisi_id' => $teknisi->id,
+            'teknisi_id' => $technicianUser->id,
             'judul' => 'Internet tidak stabil',
             'deskripsi' => 'Koneksi sering putus sejak pagi.',
             'status' => 'proses',
+            'catatan_penyelesaian' => null,
+            'hasil_pekerjaan' => null,
         ]);
     }
 }

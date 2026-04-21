@@ -62,22 +62,28 @@ class TagihanService
     public function generateMonthlyInvoices(?Carbon $period = null): Collection
     {
         $period ??= now()->startOfMonth();
+        $periodDate = $period->toDateString();
 
         return Pelanggan::query()
             ->where('status', 'aktif')
             ->get()
-            ->map(function (Pelanggan $pelanggan) use ($period) {
-                return Tagihan::query()->firstOrCreate(
-                    [
-                        'pelanggan_id' => $pelanggan->id,
-                        'periode_tagihan' => $period->toDateString(),
-                    ],
-                    [
-                        'jumlah' => $this->resolvePackagePrice($pelanggan->paket_layanan),
-                        'jatuh_tempo' => $period->copy()->addMonth()->day(10)->toDateString(),
-                        'status' => 'unpaid',
-                    ]
-                );
+            ->map(function (Pelanggan $pelanggan) use ($period, $periodDate) {
+                $existing = Tagihan::query()
+                    ->where('pelanggan_id', $pelanggan->id)
+                    ->whereDate('periode_tagihan', $periodDate)
+                    ->first();
+
+                if ($existing) {
+                    return $existing;
+                }
+
+                return Tagihan::query()->create([
+                    'pelanggan_id' => $pelanggan->id,
+                    'periode_tagihan' => $periodDate,
+                    'jumlah' => $this->resolvePackagePrice($pelanggan->paket_layanan),
+                    'jatuh_tempo' => $period->copy()->addMonth()->day(10)->toDateString(),
+                    'status' => 'unpaid',
+                ]);
             });
     }
 

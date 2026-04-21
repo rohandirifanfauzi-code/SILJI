@@ -9,10 +9,19 @@ class UpdateTagihanRequest extends ApiFormRequest
 {
     protected function prepareForValidation(): void
     {
-        $this->merge([
-            'pelanggan_id' => $this->input('id_pelanggan', $this->input('pelanggan_id')),
-            'status' => $this->input('status_tagihan', $this->input('status')),
-        ]);
+        $payload = [];
+
+        if ($this->has('id_pelanggan') || $this->has('pelanggan_id')) {
+            $payload['pelanggan_id'] = $this->input('id_pelanggan', $this->input('pelanggan_id'));
+        }
+
+        if ($this->has('status_tagihan') || $this->has('status')) {
+            $payload['status'] = $this->input('status_tagihan', $this->input('status'));
+        }
+
+        if ($payload !== []) {
+            $this->merge($payload);
+        }
     }
 
     public function rules(): array

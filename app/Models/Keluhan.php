@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['pelanggan_id', 'teknisi_id', 'judul', 'deskripsi', 'status'])]
+#[Fillable(['pelanggan_id', 'teknisi_id', 'judul', 'deskripsi', 'status', 'hasil_pekerjaan', 'catatan_penyelesaian'])]
 class Keluhan extends Model
 {
     protected $table = 'keluhan';
@@ -18,6 +18,6 @@ class Keluhan extends Model
 
     public function teknisi(): BelongsTo
     {
-        return $this->belongsTo(Teknisi::class);
+        return $this->belongsTo(User::class, 'teknisi_id');
     }
 }

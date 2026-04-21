@@ -12,10 +12,12 @@ class KeluhanResource extends JsonResource
         return [
             'id' => $this->id,
             'pelanggan' => new PelangganResource($this->whenLoaded('pelanggan')),
-            'teknisi' => new TeknisiResource($this->whenLoaded('teknisi')),
+            'teknisi' => new UserResource($this->whenLoaded('teknisi')),
             'judul' => $this->judul,
             'deskripsi' => $this->deskripsi,
             'status' => $this->status,
+            'hasil_pekerjaan' => $this->hasil_pekerjaan,
+            'catatan_penyelesaian' => $this->catatan_penyelesaian,
             'created_at' => $this->created_at,
         ];
     }
